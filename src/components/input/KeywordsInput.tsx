@@ -8,7 +8,7 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { validateMaxLength } from '@/shared/utils/validateMaxTextLength.ts';
-import { Button, IconButton, TextInput } from '@design-system-rte/react';
+import { Button, Chip, IconButton, TextInput } from '@design-system-rte/react';
 import { fetchSuggestedKeywords } from '@/shared/services/studyService.ts';
 
 interface KeywordsInputProps {
@@ -164,10 +164,7 @@ const KeywordsInput = ({
       <div className="flex flex-col items-start justify-start gap-1">
         <div className="flex flex-wrap gap-2">
           {keywords.map((keyword, index) => (
-            <div key={`${keyword}-${index}`} className="flex items-center gap-2 rounded bg-gray-200 px-1">
-              <span>{keyword}</span>
-              <IconButton name="close" onClick={() => handleRemoveKeyword(index)} size="s" variant="text" />
-            </div>
+            <Chip id={`${keyword}-${index}`} key={`${keyword}-${index}`} label={keyword} type="input" onClose={() => handleRemoveKeyword(index)} appearance="neutral" />
           ))}
         </div>
 

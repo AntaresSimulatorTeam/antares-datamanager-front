@@ -177,54 +177,48 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
       size="s"
       title={isDuplicateMode ? t('home.@duplicate_study') : t('studyModal.@update_study')}
     >
-      <div className="flex w-full flex-col items-start justify-start space-y-2">
+      <div className="flex w-full flex-col items-start justify-start gap-2">
         <FieldInFormation />
-        <div className="flex w-full flex-col items-start justify-start space-y-4">
-          <div className="flex w-full items-start justify-start space-x-4">
-            <div className="w-1/2">
-              <TextInput
-                id="text-input-study-modify-name"
-                value={studyName}
-                label={t('modal.@input_name')}
-                onChange={handleStudyNameChange}
-                required
-                maxLength={MAX_STUDY_NAME_LENGTH}
-                showCounter={true}
-                error={!!studyErrorMessage}
-                assistiveTextLabel={studyErrorMessage}
-                assistiveAppearance={studyErrorMessage ? 'error' : 'description'}
-                rightIconAction="clean"
-                onRightIconClick={() => setStudyName('')}
-              />
-            </div>
-            <div className="w-1/2">
-              <Select
-                id="project-select"
-                value={project?.value ?? ''}
-                onChange={(value: string) => {
-                  const selectedProject = projects.find((projectOption) => projectOption.value === value);
-                  if (selectedProject) {
-                    setProject(selectedProject);
-                  }
-                }}
-                label={t('page.@project')}
-                options={projects}
-                multiple={false}
-                required={true}
-                width={280}
-              />
-            </div>
-          </div>
-          <div className="w-1/2">
-            <HorizonInput
-              horizon={horizon}
-              onChange={setHorizon}
-              onValidChange={setIsHorizonValid}
+        <div className="flex w-full flex-col items-start justify-start gap-2">
+          <div style={{ width: `${MAX_STUDY_NAME_LENGTH}ch` }}>
+            <TextInput
+              id="text-input-study-modify-name"
+              value={studyName}
+              label={t('modal.@input_name')}
+              onChange={handleStudyNameChange}
               required
-              disabled={!isDuplicateMode}
-              customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
+              maxLength={MAX_STUDY_NAME_LENGTH}
+              showCounter={true}
+              error={!!studyErrorMessage}
+              assistiveTextLabel={studyErrorMessage}
+              assistiveAppearance={studyErrorMessage ? 'error' : 'description'}
+              rightIconAction="clean"
+              onRightIconClick={() => setStudyName('')}
             />
           </div>
+          <Select
+            id="project-select"
+            value={project?.value ?? ''}
+            onChange={(value: string) => {
+              const selectedProject = projects.find((projectOption) => projectOption.value === value);
+              if (selectedProject) {
+                setProject(selectedProject);
+              }
+            }}
+            label={t('page.@project')}
+            options={projects}
+            multiple={false}
+            required={true}
+            width={280}
+          />
+          <HorizonInput
+            horizon={horizon}
+            onChange={setHorizon}
+            onValidChange={setIsHorizonValid}
+            required
+            disabled={!isDuplicateMode}
+            customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
+          />
           <KeywordsInput
             keywords={keywords}
             setKeywords={setKeywords}

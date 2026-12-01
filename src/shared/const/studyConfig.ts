@@ -1,6 +1,6 @@
 export const OTHER_AREAS = 'OTHERS';
 export const OTHER_AREAS_LABEL = 'Other areas';
-export const MAX_STUDY_NAME_LENGTH = 40;
+export const MAX_STUDY_NAME_LENGTH = 60;
 export const MAX_PROJECT_NAME_LENGTH = 40;
 export const MAX_PROJECT_DESCRIPTION_LENGTH = 500;
 export const MAX_PROJECT_DESCRIPTION_ROWS_NB = 3;

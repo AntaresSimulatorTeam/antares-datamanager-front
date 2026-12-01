@@ -125,24 +125,26 @@ const StudyCreationModal: React.FC<StudyCreationModalProps> = ({
       size="s"
       title={t('studyModal.@new_study')}
     >
-      <div className="flex w-full flex-col gap-4 self-stretch">
-        <div className="flex flex-col items-start gap-4">
+      <div className="flex w-full flex-col gap-2 self-stretch">
+        <div className="flex flex-col items-start gap-2">
           <FieldInFormation />
-          <div className="flex w-1/2 flex-col items-start gap-4">
-            <TextInput
-              id="text-input-study-create-name"
-              label={t('modal.@input_name')}
-              value={studyName}
-              onChange={handleStudyNameChange}
-              required
-              maxLength={MAX_STUDY_NAME_LENGTH}
-              showCounter={true}
-              error={!!studyErrorMessage}
-              assistiveTextLabel={studyErrorMessage}
-              assistiveAppearance="error"
-              rightIconAction="clean"
-              onRightIconClick={resetNameField}
-            />
+          <div className="flex w-full flex-col items-start gap-4">
+            <div style={{ width: `${MAX_STUDY_NAME_LENGTH}ch` }}>
+              <TextInput
+                id="text-input-study-create-name"
+                label={t('modal.@input_name')}
+                value={studyName}
+                onChange={handleStudyNameChange}
+                required
+                maxLength={MAX_STUDY_NAME_LENGTH}
+                showCounter={true}
+                error={!!studyErrorMessage}
+                assistiveTextLabel={studyErrorMessage}
+                assistiveAppearance="error"
+                rightIconAction="clean"
+                onRightIconClick={resetNameField}
+              />
+            </div>
             <HorizonInput
               horizon={horizon}
               onChange={handleHorizonChange}

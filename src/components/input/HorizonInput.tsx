@@ -76,23 +76,25 @@ const HorizonInput: React.FC<YearInputProps> = ({
     customErrorMessage || errorMessage || t('components.horizonInput.@assistiveTextForYear');
 
   return (
-    <TextInput
-      id="text-input-horizon"
-      label={t('home.@horizon')}
-      value={horizon}
-      placeholder={disabled && horizon ? horizon : ''}
-      onChange={handleInputChange}
-      onBlur={() => validate(horizon)}
-      required={required}
-      maxLength={MAX_HORIZON_LENGTH}
-      showCounter={!disabled}
-      disabled={disabled}
-      error={hasError}
-      assistiveTextLabel={getAssistiveTextLabel()}
-      assistiveAppearance={customErrorMessage || errorMessage ? 'error' : 'description'}
-      rightIconAction="clean"
-      onRightIconClick={() => onChange('')}
-    />
+    <div style={{ width: `10ch` }}>
+      <TextInput
+        id="text-input-horizon"
+        label={t('home.@horizon')}
+        value={horizon}
+        placeholder={disabled && horizon ? horizon : ''}
+        onChange={handleInputChange}
+        onBlur={() => validate(horizon)}
+        required={required}
+        maxLength={MAX_HORIZON_LENGTH}
+        showCounter={!disabled}
+        disabled={disabled}
+        error={hasError}
+        assistiveTextLabel={getAssistiveTextLabel()}
+        assistiveAppearance={customErrorMessage || errorMessage ? 'error' : 'description'}
+        rightIconAction="clean"
+        onRightIconClick={() => onChange('')}
+      />
+    </div>
   );
 };
 
