@@ -24,7 +24,6 @@ export const PegaseToastContainer = () => (
     containerId={ToastContainerId}
     position="top-center"
     limit={1}
-    autoClose={5000}
     pauseOnFocusLoss={false}
   />
 );

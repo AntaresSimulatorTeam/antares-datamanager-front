@@ -33,6 +33,7 @@ export const notifyToast = ({ message, type, id }: NotifyWithActionProps) => {
   const toastId = id ?? uuidv4();
   return toast(
     <Toast
+      style={{maxWidth: '90vw', paddingRight: '14px'}}
       closable={false}
       duration="short"
       placement='top-center'
