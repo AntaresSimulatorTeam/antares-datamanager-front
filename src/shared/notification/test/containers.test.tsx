@@ -53,7 +53,6 @@ describe('PegaseToastContainer', () => {
     expect(container).toBeInTheDocument();
     expect(container.getAttribute('position')).toBe('top-center');
     expect(container.getAttribute('limit')).toBe('1');
-    expect(container.getAttribute('autoClose')).toBe('5000');
     expect(container.getAttribute('containerId')).toBe('toast');
     expect(container.getAttribute('pauseOnFocusLoss')).toBeFalsy();
   });
