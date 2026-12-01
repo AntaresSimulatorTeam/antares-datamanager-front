@@ -74,7 +74,7 @@ const ProjectContent = () => {
           <Chip id="chip-project-page" label={t('home.@my_projects')} onClick={handleChipClick} selected={activeChip} />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2">
         {(projects.length > intervalSize ? projects.splice(0, 9) : projects || []).map((project) => {
           const dropdownItems: DropdownItemOption[] = [
             pinOption(false, () => void handlePinProject(project.id), pinnedProjects?.length >= 3),
@@ -95,10 +95,8 @@ const ProjectContent = () => {
         })}
         <ProjectCreationModal onClose={toggleModal} projectInfo={selectedProject} isOpen={isModalOpen} />
       </div>
-      <div className="flex h-[60px] items-center justify-between bg-gray-200 px-[32px]">
-        <div className="flex h-9 shrink-0 grow basis-0 items-center justify-end px-4 py-3">
-          <Pagination appearance="brand" totalPages={count} activePage={Math.max(0, current + 1)} onPageChange={(pageNb: number) => setCurrent(Math.max(0, pageNb - 1))} />
-        </div>
+      <div className="flex items-center justify-end">
+        <Pagination appearance="brand" totalPages={count} activePage={Math.max(0, current + 1)} onPageChange={(pageNb: number) => setCurrent(Math.max(0, pageNb - 1))} />
       </div>
     </div>
   );

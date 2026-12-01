@@ -39,7 +39,7 @@
   },
   "home": {
     "@label": "Accueil",
-    "@buttonNewProject": "Nouveau Projet",
+    "@buttonNewProject": "Nouveau projet",
     "@search_placeholder": "Rechercher",
     "@search_placeholder_stuty": "Rechercher une étude",
     "@search_placeholder_project": "Rechercher un projet",
