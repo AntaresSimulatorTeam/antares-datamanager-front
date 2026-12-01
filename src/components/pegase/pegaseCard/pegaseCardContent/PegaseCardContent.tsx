@@ -24,9 +24,9 @@ export const PegaseCardContent = ({ project }: PegaseCardContentProps) => {
         )}
       </div>
       <div className="flex items-center gap-x-0.5 pt-2.5">
-        <div className="text-body-xs font-light text-gray-600">
+        <div className="text-body-m text-content-secondary">
           {`${t('project.@created')}: `}
-          <span className="text-body-xs font-medium">{formatDateToDDMMYYYY(project.creationDate)} </span>
+          <span>{formatDateToDDMMYYYY(project.creationDate)} </span>
           <span className="ml-2">{`${t('project.@by')}: `}</span>
         </div>
         <Avatar
@@ -36,10 +36,10 @@ export const PegaseCardContent = ({ project }: PegaseCardContentProps) => {
           imgSrc=""
           initials={avatarCase(fullname)}
           layout="initials"
-          size={32}
+          size={24}
           type="user"
         />
-        <span className="text-body-xs font-light text-gray-600">{fullname}</span>
+        <span className="text-body-m text-content-secondary">{fullname}</span>
       </div>
     </div>
   );

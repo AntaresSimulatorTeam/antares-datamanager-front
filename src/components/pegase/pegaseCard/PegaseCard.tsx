@@ -36,7 +36,7 @@ const PegaseCard = ({
       onClick={onClick}
       width="w-full"
     >
-      <div className="flex h-full w-full cursor-pointer flex-col gap-2 p-2">
+      <div className="flex h-full w-full cursor-pointer flex-col gap-1 p-2">
         <PegaseCardTitle
           id={`${id}-title`}
           title={title}
