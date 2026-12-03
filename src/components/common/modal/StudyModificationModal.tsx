@@ -180,7 +180,6 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
       <div className="flex w-full flex-col items-start justify-start gap-2">
         <FieldInFormation />
         <div className="flex w-full flex-col items-start justify-start gap-2">
-          <div style={{ width: `${MAX_STUDY_NAME_LENGTH}ch` }}>
             <TextInput
               id="text-input-study-modify-name"
               value={studyName}
@@ -195,30 +194,33 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
               rightIconAction="clean"
               onRightIconClick={() => setStudyName('')}
             />
+          <div className="flex justify-between space-x-4">
+              <Select
+                id="project-select"
+                value={project?.value ?? ''}
+                onChange={(value: string) => {
+                  const selectedProject = projects.find((projectOption) => projectOption.value === value);
+                  if (selectedProject) {
+                    setProject(selectedProject);
+                  }
+                }}
+                label={t('page.@project')}
+                options={projects}
+                multiple={false}
+                required={true}
+              />
+            <div className="w-1/2">
+              <HorizonInput
+                horizon={horizon}
+                onChange={setHorizon}
+                onValidChange={setIsHorizonValid}
+                required
+                disabled={!isDuplicateMode}
+                customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
+              />
+            </div>
           </div>
-          <Select
-            id="project-select"
-            value={project?.value ?? ''}
-            onChange={(value: string) => {
-              const selectedProject = projects.find((projectOption) => projectOption.value === value);
-              if (selectedProject) {
-                setProject(selectedProject);
-              }
-            }}
-            label={t('page.@project')}
-            options={projects}
-            multiple={false}
-            required={true}
-            width={280}
-          />
-          <HorizonInput
-            horizon={horizon}
-            onChange={setHorizon}
-            onValidChange={setIsHorizonValid}
-            required
-            disabled={!isDuplicateMode}
-            customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
-          />
+          <div className="w-1/2">
           <KeywordsInput
             keywords={keywords}
             setKeywords={setKeywords}
@@ -226,6 +228,7 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
             maxNbCharacters={MAX_KEYWORD_LENGTH}
             minNbCharacters={MIN_KEYWORD_LENGTH}
           />
+          </div>
         </div>
       </div>
     </Modal>

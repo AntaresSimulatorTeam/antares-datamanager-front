@@ -8,7 +8,7 @@ import { StudyDTO } from '@/shared/types/Study.type.ts';
 import { formatDateToDDMMYYYY } from '@/shared/utils/dateFormatter.ts';
 import { createColumnHelper } from '@tanstack/react-table';
 import { StudyStatus } from '@/shared/types/common/StudyStatus.type.ts';
-import { RadioButton } from '@design-system-rte/react';
+import { RadioButton, Tooltip } from '@design-system-rte/react';
 import StdTagList from '@common/base/StdTagList/StdTagList.tsx';
 import { StudyStatusCell } from '@common/data/StudyStatusCell.tsx';
 import UserDisplayCell from '@common/layout/UserDisplayCell.tsx';
@@ -34,20 +34,20 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
           row.toggleSelected(!isSelected);
         }
       };
+
       return (
-        <button
-          className={`px-1 [&_[class*='radioButtonLabel']]:!text-left [&_[class*='_radioButtonContainer']]:!items-center [&_[class*='radioButtonLabel']]:!font-body [&_[class*='radioButtonLabel']]:!text-text-m ${
+        <div
+          className={`flex space-x-1 items-center mx-1 ${
             isSelected
-              ? "[&_[class*='radioButtonBackground']]:opacity-100"
-              : "[&_[class*='radioButtonBackground']]:opacity-0 group-hover:[&_[class*='radioButtonBackground']]:opacity-100"
+              ? "[&_input[type='radio']+div]:opacity-100"
+              : "[&_input[type='radio']+div]:opacity-0"
           }`}
-          onClick={handleToggle}
-          onKeyDown={() => {}}
         >
           <RadioButton
             groupName="study-table-radio-group"
+            aria-label="Radio Button"
             value={row.id}
-            label={getValue()}
+            label=""
             disabled={!row.getCanSelect()}
             isChecked={isSelected}
             onChange={() => {
@@ -55,9 +55,12 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
                 row.toggleSelected(!isSelected);
               }
             }}
-            className={`${status === StudyStatus.GENERATED ? '!text-content-brand-default group-hover:!text-content-brand-default' : status === StudyStatus.ERROR ? '!text-content-critical group-hover:!text-content-critical' : '!text-content-primary group-hover:!text-content-primary'}`}
+            onClick={handleToggle}
           />
-        </button>
+          <Tooltip position="top" label={getValue()} showOnEllipsis>
+            <div onClick={handleToggle} className={`text-ellipsis overflow-hidden max-w-xs text-text-m cursor-pointer ${status === StudyStatus.GENERATED ? '!text-content-brand-default group-hover:!text-content-brand-default' : status === StudyStatus.ERROR ? '!text-content-critical group-hover:!text-content-critical' : '!text-content-primary group-hover:!text-content-primary'}`}>{getValue()}</div>
+          </Tooltip>
+        </div>
       );
     },
   }),
