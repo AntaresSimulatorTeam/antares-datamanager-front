@@ -33,7 +33,7 @@ export const DetailsContent = ({ content, onClickButton, tagsList }: DetailsCont
         <div className="flex flex-[1_0_0] items-center gap-2">
           <div className="flex items-center gap-1">
             <div className="font-normal">{`${t('pinned' in content ? 'projectDetails.@bannerProjectName' : 'studyDetails.@bannerStudyName')}: `}</div>
-            <Tooltip alignment="center" position="top" label={content?.name}>
+            <Tooltip alignment="center" position="right" label={content?.name}>
               <div className="max-w-sm line-clamp-1 text-ellipsis">{content?.name}</div>
             </Tooltip>
           </div>

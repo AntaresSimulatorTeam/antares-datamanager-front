@@ -7,11 +7,11 @@
 import { StudyDTO } from '@/shared/types/Study.type.ts';
 import { formatDateToDDMMYYYY } from '@/shared/utils/dateFormatter.ts';
 import { createColumnHelper } from '@tanstack/react-table';
-import { StudyStatus } from '@/shared/types/common/StudyStatus.type.ts';
 import { RadioButton, Tooltip } from '@design-system-rte/react';
 import StdTagList from '@common/base/StdTagList/StdTagList.tsx';
 import { StudyStatusCell } from '@common/data/StudyStatusCell.tsx';
 import UserDisplayCell from '@common/layout/UserDisplayCell.tsx';
+import { tooltipLabelClassBuilder } from '@/components/header/tooltipLabelClassBuilder.ts';
 
 const columnHelper = createColumnHelper<StudyDTO>();
 
@@ -58,7 +58,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
             onClick={handleToggle}
           />
           <Tooltip alignment="center" position="right" label={getValue()} showOnEllipsis>
-            <div onClick={handleToggle} className={`text-ellipsis overflow-hidden max-w-xs text-text-m cursor-pointer ${status === StudyStatus.GENERATED ? '!text-content-brand-default group-hover:!text-content-brand-default' : status === StudyStatus.ERROR ? '!text-content-critical group-hover:!text-content-critical' : '!text-content-primary group-hover:!text-content-primary'}`}>{getValue()}</div>
+            <div onKeyDown={() => {}} onClick={handleToggle} className={tooltipLabelClassBuilder(status)}>{getValue()}</div>
           </Tooltip>
         </div>
       );
