@@ -40,7 +40,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
           className={`flex space-x-1 items-center mx-1 ${
             isSelected
               ? "[&_input[type='radio']+div]:opacity-100"
-              : "[&_input[type='radio']+div]:opacity-0"
+              : "[&_input[type='radio']+div]:opacity-0 [&_input[type='radio']:hover+div]:opacity-100 [&:has([role='button']:hover)_input[type='radio']+div]:opacity-100"
           }`}
         >
           <RadioButton
