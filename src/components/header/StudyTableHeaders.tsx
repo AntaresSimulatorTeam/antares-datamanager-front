@@ -23,7 +23,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
       const status = row.original.status;
       const isSelected = row.getIsSelected();
 
-      const handleToggle = (e: React.MouseEvent) => {
+      const handleToggle = (e: React.KeyboardEvent<HTMLDivElement> | React.MouseEvent<HTMLDivElement>) => {
         const target = e.target as HTMLElement;
         if (target.tagName !== 'INPUT') {
           e.preventDefault();
@@ -58,7 +58,20 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
             onClick={handleToggle}
           />
           <Tooltip alignment="center" position="right" label={getValue()} showOnEllipsis>
-            <div onKeyDown={() => {}} onClick={handleToggle} className={tooltipLabelClassBuilder(status)}>{getValue()}</div>
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={handleToggle}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleToggle(e);
+                }
+              }}
+              className={tooltipLabelClassBuilder(status)}
+            >
+              {getValue()}
+            </div>
           </Tooltip>
         </div>
       );
