@@ -57,7 +57,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
             }}
             onClick={handleToggle}
           />
-          <Tooltip position="top" label={getValue()} showOnEllipsis>
+          <Tooltip alignment="center" position="right" label={getValue()} showOnEllipsis>
             <div onClick={handleToggle} className={`text-ellipsis overflow-hidden max-w-xs text-text-m cursor-pointer ${status === StudyStatus.GENERATED ? '!text-content-brand-default group-hover:!text-content-brand-default' : status === StudyStatus.ERROR ? '!text-content-critical group-hover:!text-content-critical' : '!text-content-primary group-hover:!text-content-primary'}`}>{getValue()}</div>
           </Tooltip>
         </div>
