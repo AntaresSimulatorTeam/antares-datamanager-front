@@ -177,27 +177,24 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
       size="s"
       title={isDuplicateMode ? t('home.@duplicate_study') : t('studyModal.@update_study')}
     >
-      <div className="flex w-full flex-col items-start justify-start space-y-2">
+      <div className="flex w-full flex-col items-start justify-start gap-2">
         <FieldInFormation />
-        <div className="flex w-full flex-col items-start justify-start space-y-4">
-          <div className="flex w-full items-start justify-start space-x-4">
-            <div className="w-1/2">
-              <TextInput
-                id="text-input-study-modify-name"
-                value={studyName}
-                label={t('modal.@input_name')}
-                onChange={handleStudyNameChange}
-                required
-                maxLength={MAX_STUDY_NAME_LENGTH}
-                showCounter={true}
-                error={!!studyErrorMessage}
-                assistiveTextLabel={studyErrorMessage}
-                assistiveAppearance={studyErrorMessage ? 'error' : 'description'}
-                rightIconAction="clean"
-                onRightIconClick={() => setStudyName('')}
-              />
-            </div>
-            <div className="w-1/2">
+        <div className="flex w-full flex-col items-start justify-start gap-2">
+            <TextInput
+              id="text-input-study-modify-name"
+              value={studyName}
+              label={t('modal.@input_name')}
+              onChange={handleStudyNameChange}
+              required
+              maxLength={MAX_STUDY_NAME_LENGTH}
+              showCounter={true}
+              error={!!studyErrorMessage}
+              assistiveTextLabel={studyErrorMessage}
+              assistiveAppearance={studyErrorMessage ? 'error' : 'description'}
+              rightIconAction="clean"
+              onRightIconClick={() => setStudyName('')}
+            />
+          <div className="flex justify-between space-x-4">
               <Select
                 id="project-select"
                 value={project?.value ?? ''}
@@ -211,20 +208,19 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
                 options={projects}
                 multiple={false}
                 required={true}
-                width={280}
+              />
+            <div className="w-1/2">
+              <HorizonInput
+                horizon={horizon}
+                onChange={setHorizon}
+                onValidChange={setIsHorizonValid}
+                required
+                disabled={!isDuplicateMode}
+                customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
               />
             </div>
           </div>
           <div className="w-1/2">
-            <HorizonInput
-              horizon={horizon}
-              onChange={setHorizon}
-              onValidChange={setIsHorizonValid}
-              required
-              disabled={!isDuplicateMode}
-              customErrorMessage={isDuplicateMode && horizonErrorMessage ? horizonErrorMessage : ''}
-            />
-          </div>
           <KeywordsInput
             keywords={keywords}
             setKeywords={setKeywords}
@@ -232,6 +228,7 @@ const StudyModificationModal: React.FC<StudyCreationModalProps> = ({
             maxNbCharacters={MAX_KEYWORD_LENGTH}
             minNbCharacters={MIN_KEYWORD_LENGTH}
           />
+          </div>
         </div>
       </div>
     </Modal>

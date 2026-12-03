@@ -49,6 +49,21 @@ export default {
       // Legacy relative value, preserved independently of the fixed-pixel tokens.
       4: '1rem',
     },
+    // Opacity tokens mapped from @design-system-rte/core/design-tokens/tokens/public/_opacity.scss
+    opacity: {
+      0: "var(--opacity-0)",
+      5: "var(--opacity-5)",
+      10: "var(--opacity-10)",
+      20: "var(--opacity-20)",
+      30: "var(--opacity-30)",
+      40: "var(--opacity-40)",
+      50: "var(--opacity-50)",
+      60: "var(--opacity-60)",
+      70: "var(--opacity-70)",
+      80: "var(--opacity-80)",
+      90: "var(--opacity-90)",
+      100: "var(--opacity-100)"
+    },
     letterSpacing: {
       none: 'var(--letter-spacing-none)',
       s: 'var(--letter-spacing-s)',
@@ -236,51 +251,93 @@ export default {
       10: 'var(--positive-spacing-1000)',
     },
     fontSize: {
-      // Primitives (_typography.scss)
-      'font-s': ['10px', '14px'],
-      'font-m': ['12px', '16px'],
-      'font-l': ['14px', '20px'],
-      'font-xl': ['16px', '24px'],
-      'font-2xl': ['20px', '28px'],
-      'font-3xl': ['24px', '32px'],
-      'font-4xl': ['28px', '36px'],
-      'font-5xl': ['32px', '40px'],
-      'font-6xl': ['40px', '48px'],
-      'font-7xl': ['48px', '56px'],
-      'font-8xl': ['56px', '64px'],
-      'font-9xl': ['68px', '80px'],
-      'font-10xl': ['80px', '92px'],
+      // Primitives (@design-system-rte/core/design-tokens/primitives/_typography.scss)
+      'font-s': ['var(--font-size-s)', { lineHeight: 'var(--line-height-s)' }],
+      'font-m': ['var(--font-size-m)', { lineHeight: 'var(--line-height-m)' }],
+      'font-l': ['var(--font-size-l)', { lineHeight: 'var(--line-height-l)' }],
+      'font-xl': ['var(--font-size-xl)', { lineHeight: 'var(--line-height-xl)' }],
+      'font-2xl': ['var(--font-size-2xl)', { lineHeight: 'var(--line-height-2xl)' }],
+      'font-3xl': ['var(--font-size-3xl)', { lineHeight: 'var(--line-height-3xl)' }],
+      'font-4xl': ['var(--font-size-4xl)', { lineHeight: 'var(--line-height-4xl)' }],
+      'font-5xl': ['var(--font-size-5xl)', { lineHeight: 'var(--line-height-5xl)' }],
+      'font-6xl': ['var(--font-size-6xl)', { lineHeight: 'var(--line-height-6xl)' }],
+      'font-7xl': ['var(--font-size-7xl)', { lineHeight: 'var(--line-height-7xl)' }],
+      'font-8xl': ['var(--font-size-8xl)', { lineHeight: 'var(--line-height-8xl)' }],
+      'font-9xl': ['var(--font-size-9xl)', { lineHeight: 'var(--line-height-9xl)' }],
+      'font-10xl': ['var(--font-size-10xl)', { lineHeight: 'var(--line-height-10xl)' }],
 
-      // Headings Design Tokens (_typography.scss)
-      'heading-5xl': ['80px', { lineHeight: '92px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-4xl': ['68px', { lineHeight: '80px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-3xl': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-2xl': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-xl': ['40px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-l': ['32px', { lineHeight: '40px', letterSpacing: '-1px', fontWeight: '600' }],
-      'heading-m': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'heading-s': ['20px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'heading-xs': ['16px', { lineHeight: '24px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'heading-2xs': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      // Typography tokens (@design-system-rte/core/design-tokens/tokens/public/_typography.scss)
+      'heading-5xl': [
+        'var(--font-size-10xl)',
+        {
+          lineHeight: 'var(--line-height-10xl)',
+          letterSpacing: 'var(--letter-spacing-xs)',
+          fontWeight: 'var(--font-weight-semibold)',
+        },
+      ],
+      'heading-4xl': [
+        'var(--font-size-9xl)',
+        { lineHeight: 'var(--line-height-9xl)', letterSpacing: 'var(--letter-spacing-xs)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-3xl': [
+        'var(--font-size-8xl)',
+        { lineHeight: 'var(--line-height-8xl)', letterSpacing: 'var(--letter-spacing-xs)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-2xl': [
+        'var(--font-size-7xl)',
+        { lineHeight: 'var(--line-height-7xl)', letterSpacing: 'var(--letter-spacing-xs)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-xl': [
+        'var(--font-size-6xl)',
+        { lineHeight: 'var(--line-height-6xl)', letterSpacing: 'var(--letter-spacing-xs)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-l': [
+        'var(--font-size-5xl)',
+        { lineHeight: 'var(--line-height-5xl)', letterSpacing: 'var(--letter-spacing-xs)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-m': [
+        'var(--font-size-3xl)',
+        { lineHeight: 'var(--line-height-3xl)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-s': [
+        'var(--font-size-2xl)',
+        { lineHeight: 'var(--line-height-2xl)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-xs': [
+        'var(--font-size-xl)',
+        { lineHeight: 'var(--line-height-xl)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'heading-2xs': [
+        'var(--font-size-l)',
+        { lineHeight: 'var(--line-height-l)', letterSpacing: 'var(--letter-spacing-none)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
 
-      // Text / Body Design Tokens (_typography.scss)
-      'body-xl': ['20px', { lineHeight: '28px', letterSpacing: '0px' }],
-      'body-l': ['16px', { lineHeight: '24px', letterSpacing: '0px' }],
-      'body-m': ['14px', { lineHeight: '20px', letterSpacing: '0px' }],
-      'body-s': ['12px', { lineHeight: '16px', letterSpacing: '0px' }],
-      'body-xs': ['10px', { lineHeight: '14px', letterSpacing: '0px' }],
+      'body-xl': ['var(--font-size-2xl)', { lineHeight: 'var(--line-height-2xl)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'body-l': ['var(--font-size-xl)', { lineHeight: 'var(--line-height-xl)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'body-m': ['var(--font-size-l)', { lineHeight: 'var(--line-height-l)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'body-s': ['var(--font-size-m)', { lineHeight: 'var(--line-height-m)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'body-xs': ['var(--font-size-s)', { lineHeight: 'var(--line-height-s)', letterSpacing: 'var(--letter-spacing-none)' }],
 
-      'text-xl': ['20px', { lineHeight: '28px', letterSpacing: '0px' }],
-      'text-l': ['16px', { lineHeight: '24px', letterSpacing: '0px' }],
-      'text-m': ['14px', { lineHeight: '20px', letterSpacing: '0px' }],
-      'text-s': ['12px', { lineHeight: '16px', letterSpacing: '0px' }],
-      'text-xs': ['10px', { lineHeight: '14px', letterSpacing: '0px' }],
+      'text-xl': ['var(--font-size-2xl)', { lineHeight: 'var(--line-height-2xl)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'text-l': ['var(--font-size-xl)', { lineHeight: 'var(--line-height-xl)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'text-m': ['var(--font-size-l)', { lineHeight: 'var(--line-height-l)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'text-s': ['var(--font-size-m)', { lineHeight: 'var(--line-height-m)', letterSpacing: 'var(--letter-spacing-none)' }],
+      'text-xs': ['var(--font-size-s)', { lineHeight: 'var(--line-height-s)', letterSpacing: 'var(--letter-spacing-none)' }],
 
-      // Button Design Tokens (_typography.scss)
-      'button-l': ['20px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'button-m': ['16px', { lineHeight: '24px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'button-s': ['14px', { lineHeight: '20px', letterSpacing: '-0.5px', fontWeight: '600' }],
-      'button-xs': ['12px', { lineHeight: '16px', letterSpacing: '0px' }],
+      'button-l': [
+        'var(--font-size-2xl)',
+        { lineHeight: 'var(--line-height-2xl)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'button-m': [
+        'var(--font-size-xl)',
+        { lineHeight: 'var(--line-height-xl)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      'button-s': [
+        'var(--font-size-l)',
+        { lineHeight: 'var(--line-height-l)', letterSpacing: 'var(--letter-spacing-s)', fontWeight: 'var(--font-weight-semibold)' },
+      ],
+      // Legacy size kept for compatibility with existing classes.
+      'button-xs': ['var(--font-size-m)', { lineHeight: 'var(--line-height-m)', letterSpacing: 'var(--letter-spacing-none)' }],
 
       caption: ['0.75rem', '0.75rem'],
       overnote: ['0.75rem', '0.875rem'],

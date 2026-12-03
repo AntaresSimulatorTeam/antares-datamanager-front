@@ -91,7 +91,7 @@ const getEditableHypothesisTableHeaders = ({
             }
           />
           {errorInfo.message && row.index === errorInfo.index && (
-            <div className="text-error-700">{errorInfo.message}</div>
+            <div className="text-content-danger-default">{errorInfo.message}</div>
           )}
         </div>
       );
