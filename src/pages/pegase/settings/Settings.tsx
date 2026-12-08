@@ -21,7 +21,7 @@ const Settings = () => {
   return (
     <div className="flex flex-col gap-3 px-6 pt-6 justify-start items-start">
       <div className="flex flex-col gap-1 justify-start items-start">
-        <h2>{t('settingsUser.@mode')}</h2>
+        <h2 className="text-content-primary">{t('settingsUser.@mode')}</h2>
         <SegmentedControl
           appearance="brand"
           options={[
@@ -43,7 +43,7 @@ const Settings = () => {
         />
       </div>
       <div className="flex flex-col gap-1 justify-start items-start">
-      <h2>{t('settingsUser.@theme')}</h2>
+      <h2 className="text-content-primary">{t('settingsUser.@theme')}</h2>
         <RadioButtonGroup
           direction="horizontal"
           groupName="radio-group"
@@ -67,7 +67,7 @@ const Settings = () => {
           showItemsLabel
         />
       </div>
-      <h2>{t('settingsUser.@language')}</h2>
+      <h2 className="text-content-primary">{t('settingsUser.@language')}</h2>
         <Switch
           appearance="brand"
           label={`${i18next.language === 'fr' ? t('settingsUser.@language_fr') : t('settingsUser.@language_en')}`}

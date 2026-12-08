@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { HeadingSize, HeadingWeight } from './StdHeading';
 
-export const COMMON_CLASSES = 'mb-0.5 text-left';
+export const COMMON_CLASSES = 'mb-0.5 text-left text-content-primary';
 
 export const SIZE_CLASSES = {
   xl: 'text-heading-xl',

@@ -29,7 +29,7 @@ const MainContent = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <div className="flex h-screen w-screen">
+    <div className="flex h-screen w-screen bg-background-default">
       <UserSettingsContext.Provider initialState={getInitialUserSettings()}>
         <ThemeHandler />
         <div className="z-50">

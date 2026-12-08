@@ -5,5 +5,5 @@ type TableDataCellProps<TData> = {
 };
 
 export const TableDataCell = <TData,>({ cell }: TableDataCellProps<TData>) => (
-  <td className="text-left">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+  <td className="text-left text-content-primary">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
 );
