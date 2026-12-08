@@ -125,10 +125,10 @@ const StudyCreationModal: React.FC<StudyCreationModalProps> = ({
       size="s"
       title={t('studyModal.@new_study')}
     >
-      <div className="flex w-full flex-col gap-4 self-stretch">
-        <div className="flex flex-col items-start gap-4">
+      <div className="flex w-full flex-col gap-2 self-stretch">
+        <div className="flex flex-col items-start gap-2">
           <FieldInFormation />
-          <div className="flex w-1/2 flex-col items-start gap-4">
+          <div className="flex w-full flex-col items-start gap-4">
             <TextInput
               id="text-input-study-create-name"
               label={t('modal.@input_name')}
@@ -143,22 +143,25 @@ const StudyCreationModal: React.FC<StudyCreationModalProps> = ({
               rightIconAction="clean"
               onRightIconClick={resetNameField}
             />
-            <HorizonInput
-              horizon={horizon}
-              onChange={handleHorizonChange}
-              onValidChange={handleHorizonValidityChange}
-              required
-            />
+            </div>
+            <div className="w-1/2">
+              <HorizonInput
+                horizon={horizon}
+                onChange={handleHorizonChange}
+                onValidChange={handleHorizonValidityChange}
+                required
+              />
+            </div>
             <KeywordsInput
               keywords={keywords}
               setKeywords={setKeywords}
               maxNbKeywords={MAX_KEYWORD_NUMBER}
               maxNbCharacters={MAX_KEYWORD_LENGTH}
               minNbCharacters={MIN_KEYWORD_LENGTH}
+              width="w-1/2"
             />
           </div>
         </div>
-      </div>
     </Modal>
   );
 };

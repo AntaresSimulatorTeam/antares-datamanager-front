@@ -8,7 +8,7 @@ export const FieldInFormation = () => {
         {t('modal.@requiredAsterisk')}
         {' ('}
       </span>
-      <span className={'text-error-700'}> {'*'}</span>
+      <span className={'text-content-danger-default'}> {'*'}</span>
       <span> {')'}</span>
     </div>
   );

@@ -8,7 +8,7 @@ import { formatDateToDDMMYYYY } from '@/shared/utils/dateFormatter';
 import { ProjectInfo, StudyDTO } from '@/shared/types';
 import { useTranslation } from 'react-i18next';
 import { StudyStatus } from '@/shared/types/common/StudyStatus.type.ts';
-import { Button, Icon } from '@design-system-rte/react';
+import { Button, Icon, Tooltip } from '@design-system-rte/react';
 import StdTagList from '@common/base/StdTagList/StdTagList.tsx';
 import { useUserDisplay } from '@/shared/hooks/useUserDisplay';
 
@@ -33,7 +33,9 @@ export const DetailsContent = ({ content, onClickButton, tagsList }: DetailsCont
         <div className="flex flex-[1_0_0] items-center gap-2">
           <div className="flex items-center gap-1">
             <div className="font-normal">{`${t('pinned' in content ? 'projectDetails.@bannerProjectName' : 'studyDetails.@bannerStudyName')}: `}</div>
-            <div>{content?.name}</div>
+            <Tooltip alignment="center" position="right" label={content?.name}>
+              <div className="max-w-sm line-clamp-1 text-ellipsis">{content?.name}</div>
+            </Tooltip>
           </div>
           {(content as StudyDTO)?.horizon && (
             <>
