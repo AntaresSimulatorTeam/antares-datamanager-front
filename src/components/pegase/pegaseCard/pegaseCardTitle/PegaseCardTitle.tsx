@@ -25,34 +25,36 @@ const PegaseCardTitle = ({ title, dropdownOptions, icons, lineClamp, onClick, id
   return (
     <header className="flex items-start justify-between gap-1">
       <div className="flex justify-start min-w-0 items-center gap-1">
-        {icons && <span className="flex shrink items-center">{icons}</span>}
+        {icons && <span className="flex shrink items-center text-content-brand-default">{icons}</span>}
           <span className={titleClasses} id={`title-${id}`}>
             {title}
           </span>
       </div>
-        <Dropdown
-          dropdownId="card-options"
-          onClose={() => setOpen(false)}
-          style={{width: '20px'}}
-          trigger={
-            <IconButton
-              id={`${id}-button`}
-              data-testid="project-card-menu"
-              aria-label="more-vert"
-              variant="text"
-              size="m"
-              name="more-vert"
-              disabled={dropdownOptions.length === 0}
-              onClick={(e) => {
-                setOpen(true);
-                e.stopPropagation();
-              }}
-            />
-          }
-          isOpen={open}
+      <Dropdown
+        dropdownId="card-options"
+        onClose={() => setOpen(false)}
+        position="left"
+        isOpen={open}
+        trigger={
+          <IconButton
+            id={`${id}-button`}
+            data-testid="project-card-menu"
+            aria-label="more-vert"
+            hierarchy="transparent"
+            iconAppearance="outlined"
+            appearance="neutral"
+            size="m"
+            name="more-vert"
+            disabled={dropdownOptions.length === 0}
+            onClick={(e) => {
+              setOpen(true);
+              e.stopPropagation();
+            }}
+          />
+        }
         >
-          {dropdownOptions.map(option => (<DropdownItem key={option.label} {...option} />))}
-        </Dropdown>
+        {dropdownOptions.map(option => (<DropdownItem key={option.label} {...option} />))}
+      </Dropdown>
     </header>
   );
 };
