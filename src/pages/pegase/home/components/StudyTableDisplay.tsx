@@ -117,7 +117,7 @@ const StudyTableDisplay = ({ searchStudy, projectInfo }: StudyTableDisplayProps)
           onRowSelectionChange={setRowSelection}
         />
       </div>
-      <div className="sticky bottom-0 flex h-8 items-center justify-between bg-background-neutral-navigation-default px-4">
+      <div className="sticky bottom-0 flex h-8 items-center justify-between px-4">
         <div className="flex gap-2">
           {selectedStudy ? (
             <>
@@ -140,7 +140,7 @@ const StudyTableDisplay = ({ searchStudy, projectInfo }: StudyTableDisplayProps)
             projectInfo?.id && (
               <Button
                 size="s"
-                hierarchy="text"
+                hierarchy="secondary"
                 label={t('studyModal.@new_study')}
                 onClick={() => setIsModalStudyCreation(true)}
               />

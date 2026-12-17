@@ -433,7 +433,7 @@ describe('useTrajectoryAttach', () => {
     });
   });
 
-  it.each([true, false, undefined])('attache un LINK avec capacités HVDC et isFlowbasedRedOnly=%s', async (isFlowbasedRedOnly) => {
+  it.each([true, false, undefined])('attache un LINK avec capacités HVDC et isFlowbasedReadOnly=%s', async (isFlowbasedReadOnly) => {
     const linkTrajectory = { ...trajectory, type: TRAJECTORY_TYPE.LINK };
     const linkedTrajectory = { ...linkTrajectory, id: 100 };
     const linkData = [{
@@ -477,7 +477,7 @@ describe('useTrajectoryAttach', () => {
         setData,
         setReadOnly: mockSetReadOnly,
         setSecondTableReadOnly: mockSetSecondTableReadOnly,
-        isFlowbasedRedOnly,
+        isFlowbasedReadOnly,
       });
     });
 
@@ -501,7 +501,7 @@ describe('useTrajectoryAttach', () => {
       hasHvdcCapacities: true,
     });
     expect(mockSetReadOnly).not.toHaveBeenCalled();
-    if (isFlowbasedRedOnly) {
+    if (isFlowbasedReadOnly) {
       expect(mockSetSecondTableReadOnly).toHaveBeenCalledWith({
         '0': false, '1': false, '2.0': false, '2.1': false,
       });
@@ -558,8 +558,8 @@ describe('useTrajectoryAttach', () => {
     const updater = mockSetReadOnly.mock.calls[0][0] as (prev: ReadOnlyObject) => ReadOnlyObject;
     const updated = updater({ 0: true, 1: true });
 
-    // hasTimeSeries = true → readOnly[lastIndex] = false
-    expect(updated).toEqual({ 0: true, 1: false });
+    // hasTimeSeries = true → readOnly[lastIndex] = true
+    expect(updated).toEqual({ 0: true, 1: true });
   });
 
   it('met à jour readOnly pour DSR selon hasTimeSeries = false', async () => {
