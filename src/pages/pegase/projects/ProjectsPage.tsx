@@ -12,7 +12,7 @@ import PinnedProjectCards from '@/pages/pegase/home/pinnedProjects/PinnedProject
 const ProjectsPage = () => (
   <ProjectProvider initialValue={{ pinnedProjects: [], projects: [] }}>
     <div className="flex h-screen flex-col items-center gap-8 p-3">
-      <div className="flex h-[160px] w-full gap-2">
+      <div className="flex h-[140px] w-full gap-2">
         <ProjectCreator />
         <PinnedProjectCards />
       </div>

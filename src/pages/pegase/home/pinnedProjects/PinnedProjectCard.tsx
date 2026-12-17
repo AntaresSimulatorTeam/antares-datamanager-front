@@ -34,9 +34,9 @@ const PinnedProjectCards = () => {
   };
 
   return (
-    <>
+    <div className="grid min-h-0 min-w-0 flex-1 grid-cols-3 gap-6">
       {pinnedProjects?.map((project, index) => (
-        <div key={`${project.id}-${index}`} className="flex w-1/3">
+        <div key={`${project.id}-${index}`} className="min-w-0">
           <PegaseCard
             title={project.name}
             dropdownOptions={[
@@ -53,7 +53,7 @@ const PinnedProjectCards = () => {
         </div>
       ))}
       <ProjectCreationModal onClose={toggleModal} projectInfo={selectedProject} isOpen={isModalOpen} />
-    </>
+    </div>
   );
 };
 

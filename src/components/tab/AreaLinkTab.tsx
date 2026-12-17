@@ -226,7 +226,7 @@ export const AreaLinkTab = ({ studyData }: AreaLinkTabProps) => {
   return (
     <div className="flex w-full flex-col gap-6 items-start">
       <div className="flex w-full flex-col gap-2 items-start">
-        <div className="text-heading-xs font-medium">{t('studyDetails.@areas_links')}</div>
+        <div className="text-heading-xs font-medium text-content-primary">{t('studyDetails.@areas_links')}</div>
           <PegaseHypothesisTable
             id="area-link-table"
             columnHeader={t('studyDetails.@hypothesis')}
@@ -268,7 +268,7 @@ export const AreaLinkTab = ({ studyData }: AreaLinkTabProps) => {
           />
       </div>
       <div className="flex w-full flex-col gap-2 items-start">
-        <div className="text-heading-xs font-medium">{t('studyDetails.@configuration')}</div>
+        <div className="text-heading-xs font-medium text-content-primary">{t('studyDetails.@configuration')}</div>
           <PegaseHypothesisTable
             id="settings-table"
             columnHeader={t('studyDetails.@hypothesis')}

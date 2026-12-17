@@ -40,13 +40,9 @@ const handleThermalReadOnly = async (
 
 const handleGenericReadOnly = (
   type: TRAJECTORY_TYPE,
-  newDbTrajectory: DbTrajectory,
-  lastIndex: number,
   setReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>,
 ) => {
-  if (type === TRAJECTORY_TYPE.DSR) {
-    setReadOnly?.((prevReadOnly) => ({ ...prevReadOnly, [lastIndex]: !newDbTrajectory.hasTimeSeries }));
-  } else if (type === TRAJECTORY_TYPE.AREA_ME) {
+  if (type === TRAJECTORY_TYPE.AREA_ME) {
     setReadOnly?.((prevReadOnly: ReadOnlyObject) =>
       Object.fromEntries(
         Object.keys(prevReadOnly).map((key) => [key, false]),
@@ -58,40 +54,34 @@ const handleGenericReadOnly = (
 interface UpdateReadOnlyParams {
   type: TRAJECTORY_TYPE;
   study: StudyDTO;
-  newDbTrajectory: DbTrajectory;
   lastIndex: number;
   setReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>;
   setSecondTableReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>;
-}
-interface UpdateReadOnlyParams {
-  type: TRAJECTORY_TYPE;
-  study: StudyDTO;
-  newDbTrajectory: DbTrajectory;
-  lastIndex: number;
-  setReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>;
-  setSecondTableReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>;
+  hasTimeSeries?: boolean;
   hasHvdcCapacities?: boolean;
-  isFlowbasedRedOnly?: boolean;
+  isFlowbasedReadOnly?: boolean;
 }
 
 const updateReadOnlyState = async ({
   type,
   study,
-  newDbTrajectory,
   lastIndex,
   setReadOnly,
   setSecondTableReadOnly,
+  hasTimeSeries = false,
   hasHvdcCapacities = false,
-  isFlowbasedRedOnly = false
+  isFlowbasedReadOnly = false
 }: UpdateReadOnlyParams) => {
   if (type === TRAJECTORY_TYPE.AREA) {
     handleAreaReadOnly(setReadOnly, setSecondTableReadOnly);
-  } else if (type === TRAJECTORY_TYPE.LINK && hasHvdcCapacities && isFlowbasedRedOnly) {
+  } else if (type === TRAJECTORY_TYPE.LINK && hasHvdcCapacities && isFlowbasedReadOnly) {
     setSecondTableReadOnly?.({ '0': false, '1': false, '2.0': false, '2.1': false });
   } else if (type === TRAJECTORY_TYPE.THERMAL_TECHNICAL_SPECIFIC_PARAMETER) {
     await handleThermalReadOnly(study.id, study?.horizon, setReadOnly);
+  } else if (type === TRAJECTORY_TYPE.DSR) {
+    setReadOnly?.((prevReadOnly) => ({ ...prevReadOnly, [lastIndex]: !hasTimeSeries }));
   } else {
-    handleGenericReadOnly(type, newDbTrajectory, lastIndex, setReadOnly);
+    handleGenericReadOnly(type, setReadOnly);
   }
 };
 
@@ -102,18 +92,24 @@ const updateTrajectoryData = (
   hasHvdcCapacities = false
 ) => {
   let lastIndex = 0;
+  let dsrTrajectoryWithTS: HypothesisRowData[] = [];
   const newTrajectory = {
     trajectory: newDbTrajectory,
     status: TRAJECTORY_SELECTION_STATUS.OK,
     hasHvdcCapacities,
   };
 
-  setData((prev) => {
-    lastIndex = Math.max(Object.keys(prev)?.length - 1, 0);
-    return setNestedData(prev, indexArray, newTrajectory);
-  });
-
-  return lastIndex;
+  if (newDbTrajectory?.type === TRAJECTORY_TYPE.DSR) {
+    setData((prev) => {
+      lastIndex = Math.max(Object.keys(prev)?.length - 1, 0);
+      const newData = setNestedData(prev, indexArray, newTrajectory);
+      dsrTrajectoryWithTS = newData.filter(item => item?.trajectory?.type === TRAJECTORY_TYPE.DSR && item?.trajectory?.hasTimeSeries);
+      return newData;
+    });
+  } else {
+    setData((prev) => setNestedData(prev, indexArray, newTrajectory));
+  }
+  return { lastIndex, hasTimeSeries: !!dsrTrajectoryWithTS?.length};
 };
 
 interface TrajectoryErrorParams {
@@ -177,7 +173,7 @@ interface AttachTrajectoryParams {
   setData: Dispatch<SetStateAction<HypothesisRowData[]>>,
   setReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>,
   setSecondTableReadOnly?: Dispatch<SetStateAction<ReadOnlyObject>>,
-  isFlowbasedRedOnly?: boolean
+  isFlowbasedReadOnly?: boolean
 }
 
 export const useTrajectoryAttach = (
@@ -196,7 +192,7 @@ export const useTrajectoryAttach = (
       setData,
       setReadOnly,
       setSecondTableReadOnly,
-      isFlowbasedRedOnly
+      isFlowbasedReadOnly
     }: AttachTrajectoryParams ) => {
       try {
         const newDbTrajectory = await linkTrajectoryToStudy(type, trajectory.id, study?.id);
@@ -215,17 +211,17 @@ export const useTrajectoryAttach = (
             },
           });
 
-          const lastIndex = updateTrajectoryData(setData, indexArray, newDbTrajectory, hasHvdcCapacities);
+          const {lastIndex, hasTimeSeries} = updateTrajectoryData(setData, indexArray, newDbTrajectory, hasHvdcCapacities);
 
           await updateReadOnlyState({
             type,
             study,
-            newDbTrajectory,
             lastIndex,
             setReadOnly,
             setSecondTableReadOnly,
+            hasTimeSeries,
             hasHvdcCapacities,
-            isFlowbasedRedOnly
+            isFlowbasedReadOnly
           });
         }
       } catch (error) {

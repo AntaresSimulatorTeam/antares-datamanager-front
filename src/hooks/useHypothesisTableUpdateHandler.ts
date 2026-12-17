@@ -79,7 +79,7 @@ export const useHypothesisTableUpdateHandler = ({
       } else if (status === 'success') {
         const trajectory = dbTrajectories.length > 0 ? dbTrajectories.find((item) => item.id == value) : getRowDataSelected(data, indexArray)?.trajectory;
         if (trajectory) {
-          await attachTrajectory({type: typeToUse, indexArray, status, trajectory, setData, setReadOnly, setSecondTableReadOnly, isFlowbasedRedOnly: data?.[1]?.hvdc});
+          await attachTrajectory({type: typeToUse, indexArray, status, trajectory, setData, setReadOnly, setSecondTableReadOnly, isFlowbasedReadOnly: data?.[1]?.hvdc});
         }
       }
     },

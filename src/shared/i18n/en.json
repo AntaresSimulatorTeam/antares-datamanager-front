@@ -190,7 +190,7 @@
   },
   "dsr": {
     "@capacityModulation": "Capacity Modulation",
-    "@informationMessage": "At least one area trajectory must be defined in order to complete the \"Capacity modulation\" Trajectory."
+    "@informationMessage": "To complete the \"Capacity modulation\" trajectory, at least one cluster within an area trajectory must have its modulation property set to true."
   },
   "misc": {
     "@installedPower": "Installed Power",
