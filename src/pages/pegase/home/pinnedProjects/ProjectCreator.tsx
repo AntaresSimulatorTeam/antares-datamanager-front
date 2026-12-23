@@ -15,7 +15,7 @@ export const ProjectCreator = () => {
 
   return (
     <div className="flex items-center justify-center rounded-lg border-2 border-dashed border-border-secondary p-4">
-      <Button icon="add" label={t('home.@buttonNewProject')} size="s" hierarchy="secondary" onClick={toggleModal} />
+      <Button label={t('home.@buttonNewProject')} size="s" hierarchy="secondary" onClick={toggleModal} />
       <ProjectCreationModal onClose={toggleModal} isOpen={isModalOpen} />
     </div>
   );

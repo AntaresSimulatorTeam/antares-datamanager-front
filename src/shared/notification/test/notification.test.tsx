@@ -137,11 +137,12 @@ describe('notifyAlert', () => {
     expect(toast.clearWaitingQueue).not.toHaveBeenCalled();
   });
 
-  it.skip('should include Alert component with proper props', () => {
+  it('should include Alert component with proper props', () => {
+    notifyAlert(mockProps);
+
     const toastMock = vi.mocked(toast);
-    const mockCalls = toastMock.mock.calls;
-    expect(mockCalls.length).toBeGreaterThan(0);
-    expect(mockCalls[0]).toBeDefined();
+    const toastCall = toastMock.mock.lastCall?.[0];
+    expect(toastCall).toBeDefined();
 
     type ToastCallProps = {
       props: {
@@ -154,13 +155,13 @@ describe('notifyAlert', () => {
       };
     };
 
-    const toastCall = mockCalls[0][0] as ToastCallProps;
+    const alertCall = toastCall as ToastCallProps;
 
-    expect(toastCall?.props.message).toBe('Alerte test');
-    expect(toastCall?.props.content).toBe('Contenu détaillé');
-    expect(toastCall?.props.status).toBe('warning');
-    expect(typeof toastCall?.props.onClose).toBe('function');
-    expect(toastCall.props.icon).toBe('alert-icon');
-    expect(toastCall.props.filledIcon).toBe(true);
+    expect(alertCall?.props.message).toBe('Alerte test');
+    expect(alertCall?.props.content).toBe('Contenu détaillé');
+    expect(alertCall?.props.status).toBe('warning');
+    expect(typeof alertCall?.props.onClose).toBe('function');
+    expect(alertCall.props.icon).toBe('alert-icon');
+    expect(alertCall.props.filledIcon).toBe(true);
   });
 });

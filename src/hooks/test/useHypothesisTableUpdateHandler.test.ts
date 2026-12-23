@@ -260,7 +260,7 @@ describe('useHypothesisTableUpdateHandler', () => {
       setData,
       setReadOnly,
       setSecondTableReadOnly,
-      isFlowbasedRedOnly: hvdc,
+      isFlowbasedReadOnly: hvdc,
     });
   });
 
