@@ -72,7 +72,7 @@ const MainContent = () => {
               />
               <Route path="/project/:id" element={<ProjectDetails />} />
               {Object.entries([...mainMenuItems, ...footerMenuItems]).map(([key, route]) => (
-                <Route key={`${key}-${route.link}`} path={route.link} Component={route.component} />
+                <Route key={`${key}-${route.href}`} path={route.href} Component={route.component} />
               ))}
             </Routes>
             </NavigationProvider>

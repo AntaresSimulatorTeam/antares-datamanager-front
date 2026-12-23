@@ -29,42 +29,44 @@ export const DetailsContent = ({ content, onClickButton, tagsList }: DetailsCont
           {(content as ProjectInfo).description}
         </div>
       )}
-      <div className="flex w-full items-center justify-between font-light text-content-tertiary">
-        <div className="flex flex-[1_0_0] items-center gap-2">
-          <div className="flex items-center gap-1">
+      <div className="flex flex-col w-full items-start justify-between font-light text-content-tertiary gap-2">
+        <div className="flex w-full items-center justify-between gap-2">
+          <div className="flex w-full items-center gap-1">
             <div className="font-normal">{`${t('pinned' in content ? 'projectDetails.@bannerProjectName' : 'studyDetails.@bannerStudyName')}: `}</div>
-            <Tooltip alignment="center" position="right" label={content?.name}>
-              <div className="max-w-sm line-clamp-1 text-ellipsis">{content?.name}</div>
+            <Tooltip alignment="end" position="right" label={content?.name}>
+              <div className="md:max-w-screen-sm lg:max-w-screen-md xl:max-w-screen-md 2xl:max-w-screen-xl line-clamp-1 text-ellipsis">{content?.name}</div>
             </Tooltip>
           </div>
-          {(content as StudyDTO)?.horizon && (
-            <>
-              <div>|</div>
-              <div className="flex items-center gap-1">
-                <Icon name="timeline" />
-                {(content as StudyDTO)?.horizon}
-              </div>
-            </>
-          )}
-          <div>|</div>
-          <div className="flex items-center gap-1">
-            <Icon name="history" />
-            {formatDateToDDMMYYYY(content?.creationDate)}
-          </div>
-          <div>|</div>
-          <div className="flex items-center gap-1">
-            <Icon name="user" />
-            {t('studyDetails.@bannerCreatedBy', { createdBy: fullname ?? '' })}
-          </div>
-          {tagsList?.length != null && tagsList.length > 0 && (
-            <div className="flex min-w-32 items-center gap-1">
-              <div>|</div> <StdTagList maxVisibleTags={3} tags={tagsList} />
-            </div>
+          {(('status' in content && content?.status !== StudyStatus.GENERATED) || 'studies' in content) && (
+            <Button size="s" icon="edit" label={t('project.@edit')} onClick={onClickButton} hierarchy="text"></Button>
           )}
         </div>
-        {(('status' in content && content?.status !== StudyStatus.GENERATED) || 'studies' in content) && (
-          <Button size="s" icon="edit" label={t('project.@edit')} onClick={onClickButton} hierarchy="text"></Button>
+        <div className="flex items-center gap-1">
+        {(content as StudyDTO)?.horizon && (
+          <>
+            {/*<div>|</div>*/}
+            <div className="flex items-center gap-1">
+              <Icon name="timeline" />
+              {(content as StudyDTO)?.horizon}
+            </div>
+            <div>|</div>
+          </>
         )}
+        <div className="flex items-center gap-1">
+          <Icon name="history" />
+          {formatDateToDDMMYYYY(content?.creationDate)}
+          <div>|</div>
+        </div>
+        <div className="flex items-center gap-1">
+          <Icon name="user" />
+          {t('studyDetails.@bannerCreatedBy', { createdBy: fullname ?? '' })}
+        </div>
+        {tagsList?.length != null && tagsList.length > 0 && (
+          <div className="flex min-w-32 items-center gap-1">
+            <div>|</div> <StdTagList maxVisibleTags={3} tags={tagsList} />
+          </div>
+        )}
+        </div>
       </div>
     </header>
   );

@@ -21,25 +21,24 @@ export const CheckBoxList = ({ disabled, checkedValues, handleSelectionChange, o
         <Checkbox
           key={`${index}-${area.name}`}
           id={area.name}
-          label={area.name}
+          labelText={area.name}
           value={area.name}
-          disabled={area.isDefault}
+          isDisabled={area.isDefault}
           onChange={() => void handleSelectionChange(area.name, !checkedValues.includes(area.name))}
           checked={area.isDefault}
-          showLabel
         />
       ))}
-      <span className="ml-3 text-body-xs text-gray-400">{t('studyDetails.@checkBoxDefault')}</span>
+      <span className="ml-3 text-body-xs text-content-disabled">{t('studyDetails.@checkBoxDefault')}</span>
       <Divider />
       <div className=" relative min-h-0 overflow-y-auto">
         {optionsNotDefault?.map((area, index) => (
           <Checkbox
             key={`${index}-${area.name}`}
             id={area.name}
-            label={area.name}
+            labelText={area.name}
             value={area.name}
             checked={checkedValues.includes(area.name)}
-            disabled={disabled}
+            isDisabled={disabled}
             onChange={() => void handleSelectionChange(area.name, !checkedValues.includes(area.name))}
           />
         ))}

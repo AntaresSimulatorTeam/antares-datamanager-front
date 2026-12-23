@@ -9,6 +9,6 @@ interface LabelWithDeleteButtonProps {
 export const LabelWithDeleteButton = ({ label, isDeletable, onClick }: LabelWithDeleteButtonProps) => (
   <div className="flex h-full w-auto justify-start gap-2">
     <span>{label}</span>
-    {isDeletable && <IconButton variant="text" name="close" size="s" onClick={() => onClick?.()} />}
+    {isDeletable && <IconButton appearance="neutral" hierarchy="transparent" name="close" size="s" onClick={() => onClick?.()} />}
   </div>
 );

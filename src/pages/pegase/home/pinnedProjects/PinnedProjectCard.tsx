@@ -34,7 +34,7 @@ const PinnedProjectCards = () => {
   };
 
   return (
-    <div className="grid min-h-0 min-w-0 flex-1 grid-cols-3 gap-6">
+    <div className="grid min-w-0 flex-1 grid-cols-3 gap-6">
       {pinnedProjects?.map((project, index) => (
         <div key={`${project.id}-${index}`} className="min-w-0">
           <PegaseCard

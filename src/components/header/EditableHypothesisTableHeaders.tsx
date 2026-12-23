@@ -140,7 +140,7 @@ const getEditableHypothesisTableHeaders = ({
           <CellWithStatus status={status} />
           {options?.meta?.removeRow && !isDefault && !isStudyGenerated && (
             <div className={`${isDeletable ? 'pointer-events-auto visible' : 'pointer-events-none invisible'}`}>
-              <IconButton name="close" size="s" onClick={() => void options?.meta?.removeRow?.(hypothesis, row.id)} />
+              <IconButton iconAppearance="filled" appearance="brand" hierarchy="text" name="close" size="s" onClick={() => void options?.meta?.removeRow?.(hypothesis, row.id)} />
             </div>
           )}
         </div>
