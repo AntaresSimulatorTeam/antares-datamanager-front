@@ -47,8 +47,8 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
             groupName="study-table-radio-group"
             aria-label="Radio Button"
             value={row.id}
-            label=""
-            disabled={!row.getCanSelect()}
+            labelText=""
+            isDisabled={!row.getCanSelect()}
             isChecked={isSelected}
             onChange={() => {
               if (row.getCanSelect()) {
@@ -57,7 +57,14 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
             }}
             onClick={handleToggle}
           />
-          <Tooltip alignment="center" position="right" label={getValue()} showOnEllipsis>
+          <Tooltip
+            alignment="center"
+            position="right"
+            label={getValue()}
+            showOnEllipsis
+            // width 0 + flex-grow: the trigger fills the remaining cell space without widening the column
+            triggerStyles={{ flex: '1 1 0%', width: 0, minWidth: 0 }}
+          >
             <div
               role="button"
               tabIndex={0}
@@ -85,12 +92,12 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
 
   columnHelper.accessor('horizon', {
     header: t('home.@horizon'),
-    size: 100,
+    size: 150,
   }),
 
   columnHelper.accessor('creationDate', {
     header: t('home.@creation_date'),
-    size: 200,
+    size: 300,
     cell: ({ getValue }) => {
       const value = getValue();
       return value ? formatDateToDDMMYYYY(value, true) : '';
@@ -105,7 +112,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
 
   columnHelper.accessor('keywords', {
     header: t('home.@keywords'),
-    size: 350,
+    size: 400,
     cell: ({ getValue }) => {
       const tagList = getValue();
       return <StdTagList maxVisibleTags={2} tags={tagList} />;
@@ -120,7 +127,7 @@ const getStudyTableHeaders = (t: (value: string) => string) => [
 
   columnHelper.accessor('generationDate', {
     header: t('home.@generation_date'),
-    size: 200,
+    size: 300,
     cell: ({ getValue }) => {
       const value = getValue();
       return value ? formatDateToDDMMYYYY(value, true) : '';

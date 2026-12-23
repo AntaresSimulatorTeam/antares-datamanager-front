@@ -140,7 +140,8 @@ const SelectAndSearchableInput = ({
                 <IconButton
                   name={isDropdownOpen ? 'arrow-chevron-down' : 'arrow-chevron-right'}
                   size="s"
-                  variant="text"
+                  appearance="neutral"
+                  hierarchy="transparent"
                   onClick={() => void handleClickOnKeyboard()}
                   disabled={!isSelectEnable || isInputDisabled}
                 />

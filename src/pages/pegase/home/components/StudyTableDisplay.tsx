@@ -115,6 +115,7 @@ const StudyTableDisplay = ({ searchStudy, projectInfo }: StudyTableDisplayProps)
             rowSelection,
           }}
           onRowSelectionChange={setRowSelection}
+          columnResizeMode={"onChange"}
         />
       </div>
       <div className="sticky bottom-0 flex h-8 items-center justify-between px-4">

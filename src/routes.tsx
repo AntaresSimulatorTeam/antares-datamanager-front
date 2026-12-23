@@ -18,14 +18,14 @@ export const mainMenuItems: RouteItem[] = [
   {
     id: 'home-link',
     label: 'page.@home',
-    link: '/',
+    href: '/',
     icon: 'home',
     component: HomePage,
   },
   {
     id: 'project-link',
     label: 'page.@projects',
-    link: '/projects',
+    href: '/projects',
     icon: 'folder',
     component: ProjectsPage,
   },
@@ -37,7 +37,7 @@ export const mainMenuItems: RouteItem[] = [
   {
     id: 'parameters-link',
     label: 'page.@parameters',
-    link: '/parameters',
+    href: '/parameters',
     icon: 'settings',
     component: Settings,
   },
@@ -49,7 +49,7 @@ export const mainMenuItems: RouteItem[] = [
   {
     id: 'about-link',
     label: 'page.@about',
-    link: '/about',
+    href: '/about',
     component: About,
     icon: 'info',
   },
@@ -59,7 +59,7 @@ export const footerMenuItems: RouteItem[] = [
   {
     id: 'logout-link',
     label: 'page.@logout',
-    link: '/logout',
+    href: '/logout',
     icon: 'logout',
     component: LogoutPage,
   },

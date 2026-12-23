@@ -155,7 +155,7 @@ const KeywordsInput = ({
         </div>
         <div className="mb-0.25">
           {shouldAddKeywordButton(keywordInput) && (
-            <IconButton onClick={() => handleAddKeyword()} name="add" size="s" variant="text" />
+            <IconButton onClick={() => handleAddKeyword()} name="add" size="s" iconAppearance="filled" appearance="brand" hierarchy="text" />
           )}
         </div>
       </div>
@@ -170,7 +170,7 @@ const KeywordsInput = ({
 
         {/* Clear All Keywords Button */}
         {keywords?.length > 0 && (
-          <Button label={t('projectModal.@keyword_button_clear')} onClick={clearAllKeywords} hierarchy="text" />
+          <Button size="s" label={t('projectModal.@keyword_button_clear')} onClick={clearAllKeywords} hierarchy="text" />
         )}
       </div>
     </div>

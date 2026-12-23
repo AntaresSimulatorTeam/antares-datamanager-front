@@ -47,12 +47,13 @@ const getExpandableHypothesisTableHeaders = ({
         <div className="flex items-center gap-1 py-1">
           {row.getCanExpand() && (
             <IconButton
-              appearance="outlined"
+              iconAppearance="outlined"
+              appearance="neutral"
+              hierarchy="text"
               aria-label="icon button aria label"
               name={row.getIsExpanded() ? 'arrow-chevron-down' : 'arrow-chevron-right'}
               onClick={row.getToggleExpandedHandler()}
               size="s"
-              variant="transparent"
             />
           )}
           <LabelWithButtonPreview
@@ -213,12 +214,13 @@ const getExpandableHypothesisTableHeaders = ({
         return (
           <div className={`${isDeletable ? 'pointer-events-auto visible' : 'pointer-events-none invisible'}`}>
             <IconButton
-              appearance="outlined"
+              iconAppearance="outlined"
+              appearance="brand"
+              hierarchy="text"
               aria-label="icon button aria label"
               name="delete"
               onClick={() => void options?.meta?.removeRow?.(hypothesis, row.id)}
               size="s"
-              variant="transparent"
             />
           </div>
         );
@@ -236,12 +238,13 @@ const getExpandableHypothesisTableHeaders = ({
               !(type === TRAJECTORY_TYPE.ADEQUACY_PATCH && row.id === '1') && (
               <div className={`${isDeletable ? 'pointer-events-auto visible' : 'pointer-events-none invisible'}`}>
                 <IconButton
-                  appearance="outlined"
+                  iconAppearance="outlined"
+                  appearance="brand"
+                  hierarchy="text"
                   aria-label="icon button aria label"
                   name="delete"
                   onClick={() => void options?.meta?.removeRow?.(hypothesis, row.id)}
                   size="s"
-                  variant="transparent"
                 />
               </div>
             )}

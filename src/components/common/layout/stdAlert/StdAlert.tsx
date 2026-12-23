@@ -62,7 +62,8 @@ const StdAlert = ({
       </div>
       <div className="flex min-w-fit items-center gap-1">
         <IconButton
-          variant="text"
+          appearance="neutral"
+          hierarchy="transparent"
           onClick={() => setExpanded((prev) => !prev)}
           name={expanded ? 'arrow-chevron-up' : 'arrow-chevron-down'}
           size="s"
@@ -77,7 +78,7 @@ const StdAlert = ({
             aria-label={action.label}
           />
         )}
-        {onClose && <IconButton variant="text" onClick={onClose} size="s" name="close" aria-label="Close" />}
+        {onClose && <IconButton appearance="neutral" hierarchy="transparent" onClick={onClose} size="s" name="close" aria-label="Close" />}
       </div>
     </div>
   );
